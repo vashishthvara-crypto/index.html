@@ -3,99 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taxation Question Bank - CA Inter</title>
+<title>CA Inter — Taxation Dedicated Question Bank</title>
 <style>
-    body { font-family: sans-serif; padding: 20px; background: #f4f7f6; }
-    .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    .controls { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .input-field { padding: 8px; border: 1px solid #ccc; border-radius: 4px; flex: 1; }
-    .btn { padding: 8px 15px; cursor: pointer; border: none; border-radius: 4px; background: #2563eb; color: white; }
-    .tab-btn { padding: 10px 20px; cursor: pointer; border: none; background: #e2e8f0; margin-right: 5px; }
-    .active-tab { background: #2563eb; color: white; }
-    .q-item { display: flex; align-items: center; padding: 10px; border-bottom: 1px solid #eee; gap: 10px; }
-    .done { text-decoration: line-through; color: #94a3b8; }
-    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; color: white; }
-    .it { background: #ea580c; }
-    .gst { background: #059669; }
+:root {
+  --gh-canvas: #ffffff;
+  --gh-subtle: #f8f9fa;
+  --gh-border: #d0d7de;
+  --gh-border-muted: #e1e4e8;
+  --gh-header: #f8f9fa;
+  --gh-sidebar: #ffffff;
+  --gh-sidebar-text: #24292f;
+  --gh-sidebar-muted: #57606a;
+  --gh-sidebar-border: #e1e4e8;
+  --gh-text: #1f2328;
+  --gh-text-2: #57606a;
+  --gh-text-3: #818b98;
+  --gh-accent: #0969da;
+  --gh-accent-bg: #f1f8ff;
+  --gh-green: #1a7f37;
+  --gh-green-bg: #dafbe1;
+  --gh-orange: #9a6700;
+  --gh-orange-bg: #fff8c5;
+  --gh-red: #d1242f;
+  --gh-red-bg: #ffebe9;
+  
+  /* Taxation Specific Colors */
+  --tax-it: #ea580c;
+  --tax-it-bg: rgba(234, 88, 12, 0.08);
+  --tax-gst: #059669;
+  --tax-gst-bg: rgba(5, 150, 105, 0.08);
+  
+  --r: 6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;font-size:14px;background:var(--gh-subtle);color:var(--gh-text);display:flex;flex-direction:column;min-height:100vh;}
+
+/* HEADER */
+.hdr{background:var(--gh-header);height:54px;display:flex;align-items:center;padding:0 24px;gap:16px;border-bottom:1px solid var(--gh-border-muted);box-shadow:0 1px 3px rgba(0,0,0,0.02);}
+.hdr-logo{display:flex;align-items:center;gap:10px;color:var(--gh-text);font-weight:700;font-size:15px;text-decoration:none;}
+.hdr-logo .dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg, var(--tax-it), var(--tax-gst));display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;}
+.hdr-logo .repo{color:var(--gh-text-2);font-weight:500;}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.nav-btn{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--gh-border);color:var(--gh-text-2);background:#fff;transition:0.2s;}
+.nav-btn:hover{background:var(--gh-subtle);color:var(--gh-text);}
+.nav-btn.active{background:var(--gh-accent-bg);border-color:var(--gh-accent);color:var(--gh-accent);}
+
+/* MAIN CONTAINER */
+.container{max-width:1200px;width:100%;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 320px;gap:24px;}
+@media(max-width:900px){.container{grid-template-columns:1fr;}}
+
+/* DASHBOARD STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:16px;margin-bottom:24px;}
+.stat-card{background:#fff;border:1px solid var(--gh-border);border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.02);}
+.stat-card .lbl{font-size:11px;font-weight:700;color:var(--gh-text-2);text-transform:uppercase;letter-spacing:0.5px;}
+.stat-card .val{font-size:24px;font-weight:800;margin-top:4px;color:var(--gh-text);}
+.stat-card.done .val{color:var(--gh-green);}
+.stat-card.pending .val{color:var(--tax-it);}
+
+/* QUESTION BANK FORM */
+.qb-box{background:#fff;border:1px solid var(--gh-border);border-radius:8px;padding:20px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,0.02);}
+.box-title{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.qb-form{display:flex;gap:12px;flex-wrap:wrap;}
+.qb-input{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--gh-border);border-radius:6px;outline:none;font-size:14px;}
+.qb-input:focus{border-color:var(--gh-accent);box-shadow:0 0 0 3px rgba(9,105,218,.1);}
+.qb-select{padding:8px 12px;border:1px solid var(--gh-border);border-radius:6px;background:#fff;font-weight:600;font-size:13px;cursor:pointer;outline:none;}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid;transition:0.15s;white-space:nowrap;}
+.btn.purple{background:#8250df;border-color:rgba(27,31,35,0.15);color:#fff;}
+.btn.purple:hover{background:#723bda;}
+
+/* QUESTION ITEMS LIST */
+.question-list{background:#fff;border:1px solid var(--gh-border);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.02);}
+.list-hdr{background:var(--gh-subtle);padding:12px 16px;font-weight:700;font-size:13px;border-bottom:1px solid var(--gh-border);display:flex;justify-content:space-between;align-items:center;}
+.qb-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid var(--gh-border-muted);transition:0.1s;}
+.qb-item:last-child{border-bottom:none;}
+.qb-item:hover{background:var(--gh-subtle);}
+.qb-chk{width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:var(--gh-green);}
+.qb-content{flex:1;}
+.qb-text{font-size:14px;font-weight:600;color:var(--gh-text);line-height:1.4;}
+.qb-text.done-text{text-decoration:line-through;color:var(--gh-text-3);font-weight:400;}
+.qb-meta{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.badge{padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;border:1px solid;}
+.badge.cat-A{color:var(--gh-red);background:var(--gh-red-bg);border-color:#f1aeb5;}
+.badge.cat-B{color:var(--gh-orange);background:var(--gh-orange-bg);border-color:#d4a72c;}
+.badge.cat-C{color:var(--gh-green);background:var(--gh-green-bg);border-color:#82e396;}
+.badge.source {color:var(--gh-text-2);background:var(--gh-subtle);border-color:var(--gh-border);}
+.badge.ch{color:var(--gh-accent);background:var(--gh-accent-bg);border-color:#bee3f8;}
+
+/* Taxation Subbadges */
+.badge.sub-it{color:var(--tax-it);background:var(--tax-it-bg);border-color:#fbcfe8;}
+.badge.sub-gst{color:var(--tax-gst);background:var(--tax-gst-bg);border-color:#a7f3d0;}
+
+.qb-del{background:none;border:none;color:var(--gh-red);cursor:pointer;font-size:16px;opacity:0.5;padding:2px 6px;transition:0.2s;}
+.qb-del:hover{opacity:1;background:var(--gh-red-bg);border-radius:4px;}
+
+/* SIDEBAR REVISION TRACKER */
+.side-box{background:#fff;border:1px solid var(--gh-border);border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.02);position:sticky;top:24px;}
+.filter-title{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--gh-sidebar-muted);letter-spacing:0.5px;margin-bottom:10px;margin-top:16px;}
+.filter-title:first-child{margin-top:0;}
+.filter-select{width:100%;padding:8px;border:1px solid var(--gh-border);border-radius:6px;font-size:13px;outline:none;background:#fff;}
+.empty-msg{padding:30px;text-align:center;color:var(--gh-text-3);font-size:13px;}
 </style>
 </head>
 <body>
 
+<header class="hdr">
+  <a href="index.html" class="hdr-logo">
+    <div class="dot">⚖️</div>
+    CA Inter &nbsp;<span class="repo">/ Taxation (Income Tax & GST)</span>
+  </a>
+  <div class="hdr-right">
+    <a href="index.html" class="nav-btn">📊 Main Planner</a>
+    <a href="taxation_qbank.html" class="nav-btn active">🎯 Dedicated Q-Bank</a>
+  </div>
+</header>
+
 <div class="container">
-    <h2>Taxation Q-Bank</h2>
-    
-    <!-- Filter Tabs -->
-    <div style="margin-bottom: 20px;">
-        <button class="tab-btn active-tab" onclick="setSubject('all', this)">All</button>
-        <button class="tab-btn" onclick="setSubject('it', this)">Income Tax</button>
-        <button class="tab-btn" onclick="setSubject('gst', this)">GST</button>
+  <div>
+    <!-- STATS PANEL -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="lbl">Total Questions</div><div class="val" id="statTotal">0</div></div>
+      <div class="stat-card done"><div class="lbl">Solved (Done)</div><div class="val" id="statSolved">0</div></div>
+      <div class="stat-card pending"><div class="lbl">Remaining</div><div class="val" id="statPending">0</div></div>
+      <div class="stat-card" style="border-left: 4px solid #8250df;"><div class="lbl">Category A Questions</div><div class="val" id="statCatA">0</div></div>
     </div>
 
-    <!-- Input Form -->
-    <div class="controls">
-        <select id="subSelect" class="input-field">
-            <option value="it">Income Tax</option>
-            <option value="gst">GST</option>
+    <!-- ADD QUESTION FORM -->
+    <div class="qb-box">
+      <div class="box-title">➕ Add Important / LDR Question (Taxation)</div>
+      <form class="qb-form" id="qForm" onsubmit="addQuestion(event)">
+        <input type="text" id="qText" class="qb-input" placeholder="e.g., PGBP Adjustment on depreciation or Section 54 Exemption..." required>
+        <input type="text" id="qSrc" class="qb-input" style="flex:0 0 150px; min-width:120px;" placeholder="Source (e.g. ICAI SM, RTP Nov 25)" required>
+        
+        <select id="qSub" class="qb-select" onchange="updateChaptersDropdown()">
+          <option value="Income Tax">📙 Income Tax</option>
+          <option value="GST">🟩 GST</option>
         </select>
-        <input id="qText" class="input-field" placeholder="Enter Question...">
-        <button class="btn" onclick="addQuestion()">Add</button>
+
+        <select id="qCh" class="qb-select">
+          <!-- Dynamically populated via JS -->
+        </select>
+
+        <select id="qCat" class="qb-select">
+          <option value="A">🔴 Category A (Most Imp)</option>
+          <option value="B">🟡 Category B (Medium)</option>
+          <option value="C">🟢 Category C (Easy/Basic)</option>
+        </select>
+        
+        <button type="submit" class="btn purple">Add Question</button>
+      </form>
     </div>
 
-    <div id="qList"></div>
+    <!-- QUESTIONS REPOSITORY -->
+    <div class="question-list">
+      <div class="list-hdr">
+        <span>Questions Repository</span>
+        <span id="itemsCount" style="color:var(--gh-text-2); font-weight:600;">0 items</span>
+      </div>
+      <div id="qListContainer"></div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR QUICK FILTERS -->
+  <div>
+    <div class="side-box">
+      <div class="box-title">⚡ Quick Filters</div>
+      
+      <div class="filter-title">Filter by Subject</div>
+      <select id="fSub" class="filter-select" onchange="updateFilterChaptersDropdown(); renderQuestions();">
+        <option value="all">All Subjects (IT + GST)</option>
+        <option value="Income Tax">Income Tax Only</option>
+        <option value="GST">GST Only</option>
+      </select>
+
+      <div class="filter-title">Filter by Chapter</div>
+      <select id="fCh" class="filter-select" onchange="renderQuestions()">
+        <option value="all">All Chapters</option>
+      </select>
+
+      <div class="filter-title">Filter by Category</div>
+      <select id="fCat" class="filter-select" onchange="renderQuestions()">
+        <option value="all">All Categories</option>
+        <option value="A">Category A Only</option>
+        <option value="B">Category B Only</option>
+        <option value="C">Category C Only</option>
+      </select>
+
+      <div class="filter-title">Filter by Status</div>
+      <select id="fStatus" class="filter-select" onchange="renderQuestions()">
+        <option value="all">All Status</option>
+        <option value="todo">To-do</option>
+        <option value="done">Completed</option>
+      </select>
+    </div>
+  </div>
 </div>
 
 <script>
-    let data = JSON.parse(localStorage.getItem('taxQBank')) || [];
-    let currentFilter = 'all';
+const CHAPTERS_DATA = {
+  "Income Tax": [
+    "Basic Concepts & Rates",
+    "Residential Status & Scope",
+    "Exempt Incomes",
+    "Salaries",
+    "House Property",
+    "PGBP",
+    "Capital Gains",
+    "Income from Other Sources",
+    "Clubbing of Income",
+    "Set-off & Carry Forward",
+    "Chapter VI-A Deductions",
+    "TDS / TCS & Advance Tax",
+    "Return of Income (ITR)",
+    "Computation of Total Income"
+  ],
+  "GST": [
+    "GST in India - An Introduction",
+    "Supply under GST",
+    "Charge of GST (RCM/FCM)",
+    "Composition Scheme",
+    "Exemptions from GST",
+    "Time of Supply",
+    "Value of Supply",
+    "Input Tax Credit (ITC)",
+    "Registration under GST",
+    "Tax Invoice, Credit & Debit Notes",
+    "Returns under GST"
+  ]
+};
 
-    function addQuestion() {
-        const text = document.getElementById('qText').value;
-        const sub = document.getElementById('subSelect').value;
-        if (!text) return;
-        data.push({ text, sub, done: false });
-        saveAndRender();
-        document.getElementById('qText').value = '';
-    }
+let questions = [];
 
-    function toggleQ(index) {
-        data[index].done = !data[index].done;
-        saveAndRender();
-    }
+function updateChaptersDropdown() {
+  const sub = document.getElementById('qSub').value;
+  const chSelect = document.getElementById('qCh');
+  chSelect.innerHTML = CHAPTERS_DATA[sub].map(ch => `<option value="${ch}">${ch}</option>`).join('');
+}
 
-    function delQ(index) {
-        data.splice(index, 1);
-        saveAndRender();
-    }
+function updateFilterChaptersDropdown() {
+  const fSub = document.getElementById('fSub').value;
+  const fChSelect = document.getElementById('fCh');
+  
+  let optionsHtml = '<option value="all">All Chapters</option>';
+  
+  if (fSub === 'all') {
+    Object.keys(CHAPTERS_DATA).forEach(sub => {
+      CHAPTERS_DATA[sub].forEach(ch => {
+        optionsHtml += `<option value="${ch}">${ch} (${sub === 'Income Tax' ? 'IT' : 'GST'})</option>`;
+      });
+    });
+  } else {
+    CHAPTERS_DATA[fSub].forEach(ch => {
+      optionsHtml += `<option value="${ch}">${ch}</option>`;
+    });
+  }
+  fChSelect.innerHTML = optionsHtml;
+}
 
-    function setSubject(sub, el) {
-        currentFilter = sub;
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
-        el.classList.add('active-tab');
-        render();
-    }
+// Load data from LocalStorage
+function loadData() {
+  const localData = localStorage.getItem('ca_tax_dedicated_qbank');
+  if (localData) {
+    questions = JSON.parse(localData);
+  } else {
+    // Initial sample configurations for direct tracking
+    questions = [
+      { id: 1, text: 'Computation of Total Income and tax liability under default tax regime section 115BAC', src: 'ICAI SM Illus 5', sub: 'Income Tax', ch: 'Computation of Total Income', cat: 'A', done: false },
+      { id: 2, text: 'Block of Assets depreciation calculation involving dynamic additions and sale blocks', src: 'RTP May 25', sub: 'Income Tax', ch: 'PGBP', cat: 'A', done: true },
+      { id: 3, text: 'Comprehensive evaluation of Input Tax Credit (ITC) eligibility with Section 17(5) block restrictions', src: 'Past Paper', sub: 'GST', ch: 'Input Tax Credit (ITC)', cat: 'A', done: false },
+      { id: 4, text: 'Schedule I supply transactions evaluation without validation consideration details', src: 'MTP March 26', sub: 'GST', ch: 'Supply under GST', cat: 'B', done: false }
+    ];
+    saveData();
+  }
+}
 
-    function saveAndRender() {
-        localStorage.setItem('taxQBank', JSON.stringify(data));
-        render();
-    }
+function saveData() {
+  localStorage.setItem('ca_tax_dedicated_qbank', JSON.stringify(questions));
+}
 
-    function render() {
-        const list = document.getElementById('qList');
-        list.innerHTML = '';
-        data.forEach((q, i) => {
-            if (currentFilter !== 'all' && q.sub !== currentFilter) return;
-            list.innerHTML += `
-                <div class="q-item ${q.done ? 'done' : ''}">
-                    <input type="checkbox" ${q.done ? 'checked' : ''} onchange="toggleQ(${i})">
-                    <span class="badge ${q.sub}">${q.sub.toUpperCase()}</span>
-                    <span>${q.text}</span>
-                    <button style="margin-left:auto; border:none; background:none; color:red; cursor:pointer;" onclick="delQ(${i})">X</button>
-                </div>
-            `;
-        });
-    }
+function addQuestion(e) {
+  e.preventDefault();
+  const text = document.getElementById('qText').value.trim();
+  const src = document.getElementById('qSrc').value.trim();
+  const sub = document.getElementById('qSub').value;
+  const ch = document.getElementById('qCh').value;
+  const cat = document.getElementById('qCat').value;
 
-    render();
+  if(!text || !src) return;
+
+  const newQ = {
+    id: Date.now(),
+    text: text,
+    src: src,
+    sub: sub,
+    ch: ch,
+    cat: cat,
+    done: false
+  };
+
+  questions.unshift(newQ);
+  saveData();
+  renderQuestions();
+  
+  // Reset key text inputs
+  document.getElementById('qText').value = '';
+  document.getElementById('qSrc').value = '';
+}
+
+function toggleQ(id) {
+  const q = questions.find(item => item.id === id);
+  if (q) {
+    q.done = !q.done;
+    saveData();
+    renderQuestions();
+  }
+}
+
+function deleteQ(id) {
+  if (confirm('Are you sure you want to remove this question?')) {
+    questions = questions.filter(item => item.id !== id);
+    saveData();
+    renderQuestions();
+  }
+}
+
+function updateStats() {
+  const total = questions.length;
+  const solved = questions.filter(q => q.done).length;
+  const pending = total - solved;
+  const catA = questions.filter(q => q.cat === 'A').length;
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSolved').textContent = solved;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statCatA').textContent = catA;
+  document.getElementById('itemsCount').textContent = `${total} items`;
+}
+
+function renderQuestions() {
+  const fSub = document.getElementById('fSub').value;
+  const fCh = document.getElementById('fCh').value;
+  const fCat = document.getElementById('fCat').value;
+  const fStatus = document.getElementById('fStatus').value;
+  const container = document.getElementById('qListContainer');
+  
+  updateStats();
+
+  let filtered = questions;
+
+  if (fSub !== 'all') filtered = filtered.filter(q => q.sub === fSub);
+  if (fCh !== 'all') filtered = filtered.filter(q => q.ch === fCh);
+  if (fCat !== 'all') filtered = filtered.filter(q => q.cat === fCat);
+  if (fStatus !== 'all') filtered = filtered.filter(q => fStatus === 'done' ? q.done : !q.done);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-msg">No matching questions found. Add some above! ✨</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(q => `
+    <div class="qb-item">
+      <input type="checkbox" class="qb-chk" ${q.done ? 'checked' : ''} onclick="toggleQ(${q.id})">
+      <div class="qb-content">
+        <div class="qb-text ${q.done ? 'done-text' : ''}">${q.text}</div>
+        <div class="qb-meta">
+          <span class="badge ${q.sub === 'Income Tax' ? 'sub-it' : 'sub-gst'}">${q.sub}</span>
+          <span class="badge ch">${q.ch}</span>
+          <span class="badge source">📋 ${q.src}</span>
+          <span class="badge cat-${q.cat}">Cat ${q.cat}</span>
+        </div>
+      </div>
+      <button class="qb-del" onclick="deleteQ(${q.id})" title="Delete item">🗑️</button>
+    </div>
+  `).join('');
+}
+
+// Boot setup
+window.onload = function() {
+  updateChaptersDropdown();
+  updateFilterChaptersDropdown();
+  loadData();
+  renderQuestions();
+};
 </script>
+
 </body>
 </html>
